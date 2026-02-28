@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- ================= AR CAMERA VIEW ================= -->
+    <io.github.sceneview.ar.ARSceneView
+        android:id="@+id/arView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- ================= BOUNDING BOX OVERLAY ================= -->
+    <com.example.mannaviewar.BoundingBoxOverlay
+        android:id="@+id/boundingBoxOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- ================= UNIT TOGGLE ================= -->
+    <Button
+        android:id="@+id/unitToggleButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="CM"
+        android:layout_gravity="top|end"
+        android:layout_margin="20dp" />
+
+    <!-- ================= RESET BUTTON ================= -->
+    <Button
+        android:id="@+id/resetButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Reset"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="20dp" />
+
+    <!-- ================= VIEW AR MODELS BUTTON ================= -->
+    <Button
+        android:id="@+id/viewArModelsButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="View AR Models"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="32dp" />
+
+    <!-- ================= OBJECT STATUS ================= -->
+    <TextView
+        android:id="@+id/objectStatusText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Scanning..."
+        android:textColor="@android:color/white"
+        android:textSize="18sp"
+        android:layout_gravity="top|start"
+        android:layout_margin="16dp" />
+
+    <!-- ================= LOW LIGHT OVERLAY ================= -->
+    <FrameLayout
+        android:id="@+id/lowLightOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#88000000"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_gravity="center">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Low light detected"
+                android:textColor="@android:color/white"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Turn on the lights"
+                android:textColor="@android:color/white"
+                android:textSize="18sp"
+                android:layout_marginTop="8dp" />
+
+        </LinearLayout>
+
+    </FrameLayout>
+
+    <!-- ================= INSTRUCTION OVERLAY ================= -->
+    <FrameLayout
+        android:id="@+id/instructionOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#66000000"
+        android:gravity="center"
+        android:visibility="visible"
+        android:clickable="false"
+        android:focusable="false">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <ImageView
+                android:id="@+id/instructionImage"
+                android:layout_width="220dp"
+                android:layout_height="220dp"
+                android:src="@drawable/ic_phone_move"
+                android:alpha="0.9" />
+
+            <TextView
+                android:id="@+id/instructionText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Move phone to detect surface"
+                android:textColor="@android:color/white"
+                android:textSize="18sp"
+                android:layout_marginTop="16dp" />
+        </LinearLayout>
+
+    </FrameLayout>
+
+    <!-- ================= SCANNING TEXT ================= -->
+    <TextView
+        android:id="@+id/scanningText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal|bottom"
+        android:layout_marginBottom="80dp"
+        android:text="Scanning..."
+        android:textColor="#FFFFFF"
+        android:textSize="16sp"
+        android:alpha="0.8" />
+
+    <!-- ================= SURFACE DETECTED ================= -->
+    <TextView
+        android:id="@+id/surfaceDetectedText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:text="Surface Detected"
+        android:textColor="#4CAF50"
+        android:textSize="18sp"
+        android:visibility="gone" />
+
+    <!-- ================= DISTANCE OVERLAY ================= -->
+    <TextView
+        android:id="@+id/distanceOverlay"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:text="0.00 cm"
+        android:textColor="@android:color/white"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:background="#AA000000"
+        android:padding="12dp"
+        android:visibility="gone" />
+
+</FrameLayout>

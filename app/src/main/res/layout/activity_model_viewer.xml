@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- AR CAMERA -->
+    <io.github.sceneview.ar.ARSceneView
+        android:id="@+id/arView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- PREVIEW OVERLAY (SCREEN FIXED MODEL) -->
+    <FrameLayout
+        android:id="@+id/previewContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+
+        <io.github.sceneview.SceneView
+            android:id="@+id/previewSceneView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </FrameLayout>
+
+    <!-- BACK BUTTON -->
+    <ImageButton
+        android:id="@+id/backButton"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="top|start"
+        android:layout_margin="16dp"
+        android:background="@android:color/transparent"
+        android:src="@android:drawable/ic_media_previous"
+        app:tint="@android:color/white" />
+
+    <!-- MODELS BUTTON -->
+    <ImageButton
+        android:id="@+id/modelsButton"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="top|end"
+        android:layout_margin="16dp"
+        android:background="@android:color/transparent"
+        android:src="@android:drawable/ic_menu_gallery"
+        app:tint="@android:color/white" />
+
+    <!-- START AR -->
+    <Button
+        android:id="@+id/startArButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Start AR View"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="32dp"/>
+
+    <!-- RESET -->
+    <Button
+        android:id="@+id/resetModelButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Reset"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="20dp"/>
+
+</FrameLayout>
